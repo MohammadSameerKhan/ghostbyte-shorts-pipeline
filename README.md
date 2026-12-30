@@ -2,7 +2,7 @@
 
 GhostByte makes and uploads YouTube Shorts by itself. Every 3 hours it picks a topic, writes a script, renders the video and posts it.
 
-[Watch the channel](https://www.youtube.com/@GhostByte-c5q/shorts)
+It isn't running at the moment. The Shorts it posted are [on the channel](https://www.youtube.com/@GhostByte-c5q/shorts).
 
 ![GhostByte workflow](workflow.png)
 
