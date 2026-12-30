@@ -34,5 +34,4 @@ Import `workflows/GhostByte Auto Upload.json` into your own n8n instance. You'll
 ## Notes
 
 - Docker needs `-v /tmp:/data` mounted for shared file access between nodes
-- `NODE_FUNCTION_ALLOW_BUILTIN=crypto` must be set as an env var for HMAC signing to work
 - Gemini sometimes wraps its JSON response in markdown code fences — the workflow strips those before parsing
