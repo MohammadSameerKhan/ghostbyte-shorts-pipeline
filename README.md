@@ -1,37 +1,27 @@
 # GhostByte
 
-[Watch it live](https://www.youtube.com/@GhostByte-c5q/shorts)
+GhostByte makes and uploads YouTube Shorts by itself. Every 3 hours it picks a topic, writes a script, renders the video and posts it.
 
-Fully automated pipeline that generates and uploads YouTube Shorts on a schedule, no manual input.
-
-Every 3 hours it picks a topic, writes a script, renders a video, and uploads it to YouTube. It runs unattended.
+[Watch the channel](https://www.youtube.com/@GhostByte-c5q/shorts)
 
 ![GhostByte workflow](workflow.png)
 
 ## How it works
 
-1. **Schedule Trigger** fires every 3 hours
-2. **Gemini** generates a title, a script (under 60 seconds spoken), and search keywords for a randomly rotated topic — space facts, psychology, history, money, food science, and a dozen others
-3. **HTTP Request2** sends the script and keywords to a local render service that builds the video (voiceover + matching stock footage, cut and assembled)
-4. **Read/Write Files from Disk** picks up the rendered video file
-5. **Upload a video** pushes it straight to YouTube via the Data API
-
-## Stack
-
-- n8n (self-hosted, Docker)
-- Google Gemini (script + keyword generation)
-- Local render service (voiceover + footage assembly)
-- YouTube Data API (upload)
+1. An n8n schedule trigger starts the run.
+2. Gemini writes a title, a script under 60 seconds and search keywords. The topic rotates between subjects such as space, psychology, history and money.
+3. A render service on my network adds a voiceover and stock footage and builds the video.
+4. n8n reads the finished file and uploads it through the YouTube Data API.
 
 ## Running it
 
-Import `workflows/GhostByte Auto Upload.json` into your own n8n instance. You'll need:
+Import `workflows/GhostByte Auto Upload.json` into n8n. You'll need:
 
-- A Google Gemini API key
-- A render service reachable from n8n (this one points at a local network address — swap it for wherever yours runs)
+- a Google Gemini API key
+- a render service that n8n can reach (change the local address in the workflow to yours)
 - YouTube Data API OAuth credentials
 
-## Notes
+## Setup notes
 
-- Docker needs `-v /tmp:/data` mounted for shared file access between nodes
-- Gemini sometimes wraps its JSON response in markdown code fences — the workflow strips those before parsing
+- Start Docker with `-v /tmp:/data` so the nodes can share files.
+- Gemini sometimes wraps its JSON in code fences. The workflow strips them before reading it.
